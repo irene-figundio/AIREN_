@@ -18,6 +18,21 @@ namespace airenSite.Controllers
             return View();
         }
 
+        public IActionResult Logs()
+        {
+            return View();
+        }
+
+        public IActionResult Media()
+        {
+            return View();
+        }
+
+        public IActionResult System()
+        {
+            return View();
+        }
+
         public IActionResult Privacy()
         {
             return View();
