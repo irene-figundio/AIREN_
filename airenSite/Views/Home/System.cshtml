@@ -1,0 +1,60 @@
+@{
+    ViewData["Title"] = "System Diagnostics";
+}
+
+<div class="pt-24 px-6 max-w-6xl mx-auto min-h-screen">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div class="space-y-12">
+            <header>
+                <h1 class="text-5xl font-bold italic tracking-tighter text-white mb-4">SYSTEM_STATUS</h1>
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                    <span class="font-mono text-green-500 uppercase tracking-widest text-sm">All Systems Operational</span>
+                </div>
+            </header>
+
+            <div class="space-y-8 bg-black/40 p-8 border border-white/5 rounded-custom">
+                <h3 class="font-mono text-xs text-neonCyan uppercase tracking-widest border-b border-neonCyan/30 pb-2">Core_Metrics</h3>
+                <div class="space-y-6 font-mono text-sm">
+                    <div>
+                        <div class="flex justify-between mb-2"><span>CPU_ARRAY_01</span><span>82%</span></div>
+                        <div class="w-full bg-zinc-900 h-2"><div class="bg-neonPink h-full shadow-[0_0_10px_#ff00ff]" style="width: 82%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2"><span>MEM_BANK_A</span><span>64%</span></div>
+                        <div class="w-full bg-zinc-900 h-2"><div class="bg-neonCyan h-full shadow-[0_0_10px_#00ffff]" style="width: 64%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2"><span>NETWORK_IO</span><span>12%</span></div>
+                        <div class="w-full bg-zinc-900 h-2"><div class="bg-white h-full" style="width: 12%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-12">
+            <div class="tech-border p-8 bg-zinc-950/50">
+                <h3 class="font-mono text-xs text-neonPink uppercase tracking-widest mb-6">Security_Feed</h3>
+                <div class="space-y-4 font-mono text-xs text-zinc-500">
+                    <div class="flex gap-4 p-2 border-b border-white/5">
+                        <span class="text-neonCyan">12:00:01</span>
+                        <span>ENC_WATCHDOG: Initialized</span>
+                    </div>
+                    <div class="flex gap-4 p-2 border-b border-white/5">
+                        <span class="text-neonCyan">12:00:05</span>
+                        <span>IP_FILTER: 43.12.5.0 blocked</span>
+                    </div>
+                    <div class="flex gap-4 p-2 border-b border-white/5">
+                        <span class="text-neonCyan">12:05:22</span>
+                        <span class="text-white animate-pulse">USER_AUTH: AIREN_EX session active</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 bg-neonPink/5 border border-neonPink/20 rounded-custom">
+                <h4 class="text-neonPink font-bold mb-2">WARNING: NEURAL_OVERHEAT</h4>
+                <p class="text-xs text-zinc-400 font-mono">Synaptic load exceeding safe limits in sector 7. Diverting power to cooling arrays.</p>
+            </div>
+        </div>
+    </div>
+</div>

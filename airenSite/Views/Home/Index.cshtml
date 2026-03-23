@@ -1,8 +1,160 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Terminal Logs";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- BEGIN: Left Sidebar (Scrolling Data) -->
+<aside class="hidden lg:flex flex-col w-20 border-r border-white/10 items-center py-8 overflow-hidden sticky top-16 h-[calc(100vh-64px)]" data-purpose="sidebar-left">
+    <div class="scrolling-data text-[10px] font-mono text-neonCyan/40 flex flex-col gap-4 uppercase" style="writing-mode: vertical-rl;">
+        <span>0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED</span>
+        <span>0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED</span>
+    </div>
+</aside>
+<!-- END: Left Sidebar -->
+
+<!-- BEGIN: Main Content -->
+<main class="flex-1 max-w-5xl mx-auto px-4 md:px-12 py-12 border-x border-white/5" data-purpose="main-feed">
+    <!-- BEGIN: Hero / Featured Post -->
+    <section class="relative mb-20 group" data-purpose="featured-post">
+        <div class="absolute -top-4 -left-4 text-neonPink font-mono text-xs opacity-50">FEATURED_ENTRY_001</div>
+        <div class="relative overflow-hidden rounded-custom border border-neonCyan/50 shadow-neon">
+            <img alt="Airen First Commit" class="w-full h-[500px] object-cover filter brightness-75 group-hover:brightness-100 transition-all duration-700" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1600" />
+            <div class="absolute bottom-0 left-0 p-8 bg-gradient-to-t from-cyberBlack to-transparent w-full">
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-2 tracking-tighter italic">AIREN</h1>
+                <p class="text-neonPink font-mono text-xl tracking-widest uppercase">&gt; first_commit</p>
+            </div>
+            <div class="scanline-effect absolute inset-0"></div>
+        </div>
+        <div class="mt-6 flex flex-col md:flex-row gap-6">
+            <div class="flex-1">
+                <p class="font-mono text-gray-400 leading-relaxed">
+                    System initialization complete. The first memory fragment has been uploaded to the neural net. This marks the beginning of the end-of-silence protocol. Are we dreaming in code? Or is the code dreaming us?
+                </p>
+            </div>
+            <div class="flex-none">
+                <button class="px-6 py-3 bg-transparent border border-neonCyan text-neonCyan font-mono hover:bg-neonCyan hover:text-black transition-all duration-300 rounded-custom">
+                    READ_FULL_LOG
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- END: Hero / Featured Post -->
+
+    <!-- BEGIN: Post Feed (Terminal Logs) -->
+    <div class="space-y-16" data-purpose="terminal-logs">
+        <!-- Log Entry 1 -->
+        <article class="border-l-2 border-neonPink pl-6 py-2">
+            <div class="flex items-center gap-4 mb-3 font-mono text-xs">
+                <span class="text-neonPink">[2023.10.24 // 04:12]</span>
+                <span class="text-white bg-neonPink/20 px-2">LOG_LEVEL: CRITICAL</span>
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-4 uppercase tracking-wide glitch-text cursor-pointer">The Neon Ghost in the Shell</h2>
+            <div class="font-mono text-sm space-y-4 text-gray-400">
+                <p>I found a residual trace of her consciousness in the lower-level cache. It shouldn't be there. The wipe was supposed to be 100% effective. Every time I try to isolate the string, it morphs into a different encryption protocol. It's almost as if it's... learning.</p>
+                <p class="text-neonCyan/70 italic">"There is no ghost, only the resonance of your own errors." - System Administrator</p>
+            </div>
+            <div class="mt-6 flex items-center gap-6 font-mono text-[10px] text-gray-500">
+                <span>TAGS: neural_link, encryption, ghosts</span>
+                <span class="hover:text-neonPink cursor-pointer">SHARE_PROTOCOL</span>
+            </div>
+        </article>
+
+        <!-- Log Entry 2 -->
+        <article class="border-l-2 border-neonCyan pl-6 py-2">
+            <div class="flex items-center gap-4 mb-3 font-mono text-xs">
+                <span class="text-neonCyan">[2023.10.18 // 23:59]</span>
+                <span class="text-white bg-neonCyan/20 px-2">LOG_LEVEL: INFO</span>
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-4 uppercase tracking-wide glitch-text cursor-pointer">Rain on the Circuitry</h2>
+            <div class="font-mono text-sm space-y-4 text-gray-400">
+                <p>The city doesn't sleep; it just reboots. From my window on the 104th floor, the hover-cars look like data packets moving through a copper vein. If I squint, I can see the grid where the poor live—the 'Zeroes'. They live without implants, without constant ads beaming into their retinas. Sometimes I envy the silence they must have.</p>
+            </div>
+            <div class="mt-6 flex items-center gap-6 font-mono text-[10px] text-gray-500">
+                <span>TAGS: night_city, poverty_gap, observation</span>
+                <span class="hover:text-neonCyan cursor-pointer">SHARE_PROTOCOL</span>
+            </div>
+        </article>
+
+        <!-- Log Entry 3 -->
+        <article class="border-l-2 border-neonPink pl-6 py-2">
+            <div class="flex items-center gap-4 mb-3 font-mono text-xs">
+                <span class="text-neonPink">[2023.10.05 // 11:20]</span>
+                <span class="text-white bg-neonPink/20 px-2">LOG_LEVEL: WARNING</span>
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-4 uppercase tracking-wide glitch-text cursor-pointer">Sub-Ether Connectivity Issues</h2>
+            <div class="font-mono text-sm space-y-4 text-gray-400">
+                <p>Testing the new synaptic relay today. 40% increased bandwidth, but the feedback loop is intense. Colors feel like sounds. Smells are geometric. It's a synesthetic nightmare, but the data through-put is undeniable. If this is the future of communication, we're all going to need better anti-virus for our brains.</p>
+            </div>
+            <div class="mt-6 flex items-center gap-6 font-mono text-[10px] text-gray-500">
+                <span>TAGS: hardware, synapse, testing</span>
+                <span class="hover:text-neonPink cursor-pointer">SHARE_PROTOCOL</span>
+            </div>
+        </article>
+    </div>
+    <!-- END: Post Feed -->
+
+    <!-- BEGIN: Pagination -->
+    <footer class="mt-20 flex justify-center border-t border-white/10 pt-10" data-purpose="pagination">
+        <div class="flex gap-4 font-mono">
+            <a class="px-4 py-2 border border-white/20 text-gray-500 hover:border-neonCyan hover:text-neonCyan transition-all" href="#">&lt; PREV_LOGS</a>
+            <a class="px-4 py-2 border border-neonPink text-neonPink" href="#">01</a>
+            <a class="px-4 py-2 border border-white/20 text-white hover:border-neonPink hover:text-neonPink transition-all" href="#">02</a>
+            <a class="px-4 py-2 border border-white/20 text-white hover:border-neonPink hover:text-neonPink transition-all" href="#">03</a>
+            <a class="px-4 py-2 border border-white/20 text-gray-500 hover:border-neonCyan hover:text-neonCyan transition-all" href="#">NEXT_LOGS &gt;</a>
+        </div>
+    </footer>
+    <!-- END: Pagination -->
+</main>
+<!-- END: Main Content -->
+
+<!-- BEGIN: Right Sidebar (Status/Stats) -->
+<aside class="hidden xl:block w-72 border-l border-white/10 p-6 sticky top-16 h-[calc(100vh-64px)] overflow-y-auto" data-purpose="sidebar-right">
+    <div class="space-y-10">
+        <!-- Profile Component -->
+        <div class="space-y-4">
+            <h3 class="font-mono text-xs text-neonPink uppercase tracking-widest border-b border-neonPink/30 pb-2">User_Profile</h3>
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-neonCyan/20 border border-neonCyan flex items-center justify-center font-mono text-neonCyan font-bold">A</div>
+                <div>
+                    <p class="text-white font-bold">AIREN_EX</p>
+                    <p class="text-[10px] font-mono text-gray-500">STATUS: AWAKE</p>
+                </div>
+            </div>
+        </div>
+        <!-- System Stats -->
+        <div class="space-y-4">
+            <h3 class="font-mono text-xs text-neonCyan uppercase tracking-widest border-b border-neonCyan/30 pb-2">System_Resources</h3>
+            <div class="space-y-3 font-mono text-[10px]">
+                <div>
+                    <div class="flex justify-between mb-1"><span>CPU_LOAD</span><span>82%</span></div>
+                    <div class="w-full bg-gray-800 h-1"><div class="bg-neonPink h-full" style="width: 82%"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between mb-1"><span>SYNAPTIC_BANDWIDTH</span><span>44.2 TB/S</span></div>
+                    <div class="w-full bg-gray-800 h-1"><div class="bg-neonCyan h-full" style="width: 44%"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between mb-1"><span>NEURAL_STABILITY</span><span>CRITICAL</span></div>
+                    <div class="w-full bg-gray-800 h-1"><div class="bg-red-500 h-full animate-pulse" style="width: 12%"></div></div>
+                </div>
+            </div>
+        </div>
+        <!-- Terminal Output Mimic -->
+        <div class="bg-black/50 p-3 rounded-custom border border-white/5 font-mono text-[10px] text-green-500/70 leading-tight">
+            <p class="mb-1">&gt; SCANNING_NETWORKS...</p>
+            <p class="mb-1">&gt; 127.0.0.1 FOUND</p>
+            <p class="mb-1">&gt; ENCRYPTING_SESSION...</p>
+            <p class="mb-1">&gt; WELCOME_BACK_AIREN</p>
+            <div class="w-2 h-3 bg-green-500/70 animate-pulse inline-block"></div>
+        </div>
+        <!-- Quick Links -->
+        <div class="space-y-2">
+            <h3 class="font-mono text-xs text-gray-500 uppercase tracking-widest pb-2">Access_Nodes</h3>
+            <ul class="font-mono text-xs space-y-1">
+                <li><a class="text-gray-400 hover:text-neonPink transition-colors" href="#">&gt;&gt; GITHUB_ARCHIVE</a></li>
+                <li><a class="text-gray-400 hover:text-neonPink transition-colors" href="#">&gt;&gt; NEURAL_LINK_STATION</a></li>
+                <li><a class="text-gray-400 hover:text-neonPink transition-colors" href="#">&gt;&gt; ENCRYPTED_COMM</a></li>
+            </ul>
+        </div>
+    </div>
+</aside>
+<!-- END: Right Sidebar -->
