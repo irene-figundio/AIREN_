@@ -1,0 +1,6 @@
+@airen.api_HostAddress = http://localhost:5221
+
+GET {{airen.api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
