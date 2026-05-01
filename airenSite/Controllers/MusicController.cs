@@ -14,15 +14,25 @@ namespace airenSite.Controllers
 
         public IActionResult Index()
         {
-            var releases = _releaseRepository.GetAll();
+            var releases = _releaseRepository.GetPublicReleases();
             return View(releases);
         }
 
         [Route("Music/{slug}")]
         public IActionResult Details(string slug)
         {
-            var release = _releaseRepository.GetBySlug(slug);
-            if (release == null) return NotFound();
+            var release = _releaseRepository.GetBySlug(slug, includeObscure: false);
+
+            if (release == null)
+            {
+                // Special rule for PHOBIA: redirect to Obscure if it's the obscure one
+                if (slug.Equals("phobia", System.StringComparison.OrdinalIgnoreCase))
+                {
+                    return RedirectToAction("Index", "Obscure");
+                }
+                return NotFound();
+            }
+
             return View(release);
         }
     }

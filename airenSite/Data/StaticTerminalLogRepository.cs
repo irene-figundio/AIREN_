@@ -69,6 +69,10 @@ namespace airenSite.Data
 
         public IEnumerable<TerminalLog> GetAll() => _logs.OrderByDescending(l => l.LogDate);
 
+        public IEnumerable<TerminalLog> GetPublicLogs() => _logs.Where(l => l.ReleaseSlug != "phobia").OrderByDescending(l => l.LogDate);
+
+        public IEnumerable<TerminalLog> GetObscureLogs() => _logs.Where(l => l.ReleaseSlug == "phobia").OrderByDescending(l => l.LogDate);
+
         public TerminalLog? GetBySlug(string slug) => _logs.FirstOrDefault(l => l.Slug.Equals(slug, StringComparison.OrdinalIgnoreCase));
     }
 }

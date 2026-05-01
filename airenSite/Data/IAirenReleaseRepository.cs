@@ -6,6 +6,8 @@ namespace airenSite.Data
     public interface IAirenReleaseRepository
     {
         IEnumerable<AirenRelease> GetAll();
-        AirenRelease? GetBySlug(string slug);
+        IEnumerable<AirenRelease> GetPublicReleases();
+        IEnumerable<AirenRelease> GetObscureReleases();
+        AirenRelease? GetBySlug(string slug, bool includeObscure = false);
     }
 }

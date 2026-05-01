@@ -14,7 +14,7 @@ namespace airenSite.Controllers
 
         public IActionResult Index()
         {
-            var logs = _logRepository.GetAll();
+            var logs = _logRepository.GetPublicLogs();
             return View(logs);
         }
 

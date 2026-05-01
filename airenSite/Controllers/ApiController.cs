@@ -17,15 +17,18 @@ namespace airenSite.Controllers
         }
 
         [HttpGet("releases")]
-        public IActionResult GetReleases()
+        public IActionResult GetReleases([FromQuery] bool includeObscure = false)
         {
-            return Ok(_releaseRepository.GetAll());
+            if (includeObscure)
+                return Ok(_releaseRepository.GetAll());
+
+            return Ok(_releaseRepository.GetPublicReleases());
         }
 
         [HttpGet("releases/{slug}")]
-        public IActionResult GetRelease(string slug)
+        public IActionResult GetRelease(string slug, [FromQuery] bool includeObscure = false)
         {
-            var release = _releaseRepository.GetBySlug(slug);
+            var release = _releaseRepository.GetBySlug(slug, includeObscure);
             if (release == null) return NotFound();
             return Ok(release);
         }

@@ -2,6 +2,7 @@ using airenSite.Models;
 using airenSite.Data;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using System.Linq;
 
 namespace airenSite.Controllers
 {
@@ -20,7 +21,7 @@ namespace airenSite.Controllers
 
         public IActionResult Index()
         {
-            var logs = _logRepository.GetAll();
+            var logs = _logRepository.GetPublicLogs();
             return View(logs);
         }
 

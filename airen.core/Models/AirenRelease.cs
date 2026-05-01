@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace airen.core.Models
 {
@@ -10,5 +11,7 @@ namespace airen.core.Models
         public string Description { get; set; } = string.Empty;
         public string? CoverImageUrl { get; set; }
         public bool IsObscure { get; set; }
+        public string SpotifyEmbedUrl { get; set; } = string.Empty;
+        public List<AirenTrack> Tracks { get; set; } = new List<AirenTrack>();
     }
 }
