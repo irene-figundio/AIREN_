@@ -1,7 +1,12 @@
+using airenSite.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddSingleton<ITerminalLogRepository, StaticTerminalLogRepository>();
+builder.Services.AddSingleton<IAirenReleaseRepository, StaticAirenReleaseRepository>();
 
 var app = builder.Build();
 

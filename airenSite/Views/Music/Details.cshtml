@@ -1,0 +1,55 @@
+@using airen.core.Models
+@model AirenRelease
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = Model.Title;
+}
+
+<main class="flex-1 max-w-5xl mx-auto px-4 md:px-12 py-12 border-x border-white/5">
+    <div class="flex flex-col md:flex-row gap-12">
+        <div class="w-full md:w-1/2">
+            <div class="sticky top-24">
+                <div class="relative rounded-custom overflow-hidden border border-white/10 shadow-2xl">
+                    <img src="@Model.CoverImageUrl" alt="@Model.Title" class="w-full aspect-square object-cover @(Model.IsObscure ? "grayscale brightness-50" : "")" />
+                    @if (Model.IsObscure) {
+                        <div class="absolute inset-0 bg-red-900/10 mix-blend-overlay"></div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full md:w-1/2 space-y-8">
+            <div>
+                <div class="font-mono text-xs text-neonPink mb-2">@Model.ReleaseDate.ToString("MMMM dd, yyyy")</div>
+                <h1 class="text-5xl font-bold text-white uppercase tracking-tighter @(Model.IsObscure ? "glitch-sm" : "")">@Model.Title</h1>
+            </div>
+
+            <div class="prose prose-invert max-w-none">
+                <p class="font-mono text-lg text-gray-300">@Model.Description</p>
+            </div>
+
+            @if (Model.IsObscure)
+            {
+                <div class="p-4 border border-red-900 bg-red-900/10 rounded-custom">
+                    <p class="font-mono text-[10px] text-red-500 animate-pulse uppercase">Critical warning: Signal integrity compromised. Deep layer contamination detected.</p>
+                </div>
+            }
+
+            <div class="space-y-4">
+                <h3 class="font-mono text-xs text-neonCyan uppercase tracking-widest border-b border-neonCyan/30 pb-2">Tracklist_Buffer</h3>
+                <ul class="font-mono text-sm space-y-2 text-gray-400">
+                    <li class="flex justify-between"><span>01. INIT_SEQUENCE</span><span>[4:22]</span></li>
+                    <li class="flex justify-between"><span>02. NEURAL_DRIFT</span><span>[3:45]</span></li>
+                    <li class="flex justify-between"><span>03. @Model.Title.ToUpper()</span><span>[5:10]</span></li>
+                    <li class="flex justify-between"><span>04. EXIT_STRATEGY</span><span>[2:15]</span></li>
+                </ul>
+            </div>
+
+            <div class="pt-8">
+                <a href="#" class="inline-block w-full py-4 bg-neonPink text-white font-bold text-center uppercase tracking-widest hover:bg-white hover:text-black transition-all rounded-custom">
+                    LISTEN_ON_SPOTIFY
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
