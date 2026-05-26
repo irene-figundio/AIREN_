@@ -1,36 +1,28 @@
 using airenSite.Models;
+using airenSite.Data;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using System.Linq;
 
 namespace airenSite.Controllers
 {
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly ITerminalLogRepository _logRepository;
+        private readonly IAirenReleaseRepository _releaseRepository;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ILogger<HomeController> logger, ITerminalLogRepository logRepository, IAirenReleaseRepository releaseRepository)
         {
             _logger = logger;
+            _logRepository = logRepository;
+            _releaseRepository = releaseRepository;
         }
 
         public IActionResult Index()
         {
-            return View();
-        }
-
-        public IActionResult Logs()
-        {
-            return View();
-        }
-
-        public IActionResult Media()
-        {
-            return View();
-        }
-
-        public IActionResult System()
-        {
-            return View();
+            var logs = _logRepository.GetPublicLogs();
+            return View(logs);
         }
 
         public IActionResult Privacy()
