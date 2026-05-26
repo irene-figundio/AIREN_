@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="airen.api/airen.api.csproj" />
+  <Project Path="airen.core/airen.core.csproj" />
+  <Project Path="airen.infrastructure/airen.infrastructure.csproj" />
   <Project Path="airenSite/airenSite.csproj" Id="1f8c4e7f-a57c-4e9f-b6e5-b854e9c4fe48" />
 </Solution>

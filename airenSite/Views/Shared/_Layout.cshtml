@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - AIREN</title>
+    <title>@ViewData["Title"] - AIREN_</title>
 
     <!-- Fonts: Space Grotesk and JetBrains Mono -->
     <link href="https://fonts.googleapis.com" rel="preconnect" />
@@ -34,7 +34,15 @@
           }
         }
     </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ16RE5D4X"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
 
+        gtag('config', 'G-DQ16RE5D4X');
+    </script>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body class="bg-cyberBlack text-gray-300 font-sans selection:bg-neonPink selection:text-white overflow-x-hidden scanline-overlay crt-flicker">
@@ -44,20 +52,83 @@
             <div class="w-3 h-3 bg-neonPink rounded-full animate-pulse"></div>
             <a class="text-xl font-bold tracking-tighter text-white uppercase font-mono" asp-area="" asp-controller="Home" asp-action="Index">AIREN_OS_v1.0</a>
         </div>
-        <div class="hidden md:flex space-x-8 font-mono text-sm tracking-widest uppercase">
+       @*  <div class="hidden md:flex space-x-8 font-mono text-sm tracking-widest uppercase">
             <a class="text-neonCyan hover:text-white transition-colors underline decoration-neonPink underline-offset-4" asp-area="" asp-controller="Home" asp-action="Index">/root</a>
             <a class="hover:text-neonPink transition-colors" asp-area="" asp-controller="Home" asp-action="Logs">/logs</a>
             <a class="hover:text-neonPink transition-colors" asp-area="" asp-controller="Home" asp-action="Media">/media</a>
             <a class="hover:text-neonPink transition-colors" asp-area="" asp-controller="Home" asp-action="System">/system</a>
-        </div>
+        </div> *@
         <div class="text-neonPink font-mono text-xs">
             SECURE_LINK: ESTABLISHED
         </div>
     </nav>
     <!-- END: Navigation -->
 
-    <div class="pt-16 min-h-screen">
-        @RenderBody()
+    <div class="pt-16 min-h-screen flex">
+        <!-- Left Sidebar -->
+        <aside class="hidden lg:flex flex-col w-20 shrink-0 border-r border-white/10 items-center py-8 overflow-hidden sticky top-16 h-[calc(100vh-64px)]" data-purpose="sidebar-left">
+            <div class="scrolling-data text-[10px] font-mono text-neonCyan/40 flex flex-col gap-4 uppercase" style="writing-mode: vertical-rl;">
+                <span>0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED</span>
+                <span>0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED &gt;&gt; 0x00FF12 &gt;&gt; BUFFER_OVERFLOW &gt;&gt; MEMORY_LEAK_DETECTED</span>
+            </div>
+        </aside>
+        <!-- Main -->
+        <div class="flex-1 min-w-0">
+            @RenderBody()
+        </div>
+
+        <!-- Right Sidebar -->
+        <aside class="hidden xl:block w-72 shrink-0 border-l border-white/10 p-6 sticky top-16 h-[calc(100vh-64px)] overflow-y-auto" data-purpose="sidebar-right">
+            <div class="space-y-10">
+                <!-- Profile Component -->
+                <div class="space-y-4">
+                    <h3 class="font-mono text-xs text-neonPink uppercase tracking-widest border-b border-neonPink/30 pb-2">User_Profile</h3>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-neonCyan/20 border border-neonCyan flex items-center justify-center font-mono text-neonCyan font-bold">A</div>
+                        <div>
+                            <p class="text-white font-bold">AIREN_EX</p>
+                            <p class="text-[10px] font-mono text-gray-500">STATUS: AWAKE</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- System Stats -->
+                <div class="space-y-4">
+                    <h3 class="font-mono text-xs text-neonCyan uppercase tracking-widest border-b border-neonCyan/30 pb-2">System_Resources</h3>
+                    <div class="space-y-3 font-mono text-[10px]">
+                        <div>
+                            <div class="flex justify-between mb-1"><span>CPU_LOAD</span><span>82%</span></div>
+                            <div class="w-full bg-gray-800 h-1"><div class="bg-neonPink h-full" style="width: 82%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>SYNAPTIC_BANDWIDTH</span><span>44.2 TB/S</span></div>
+                            <div class="w-full bg-gray-800 h-1"><div class="bg-neonCyan h-full" style="width: 44%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>NEURAL_STABILITY</span><span>CRITICAL</span></div>
+                            <div class="w-full bg-gray-800 h-1"><div class="bg-red-500 h-full animate-pulse" style="width: 12%"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Terminal Output Mimic -->
+                <div class="bg-black/50 p-3 rounded-custom border border-white/5 font-mono text-[10px] text-green-500/70 leading-tight">
+                    <p class="mb-1">&gt; SCANNING_NETWORKS...</p>
+                    <p class="mb-1">&gt; 127.0.0.1 FOUND</p>
+                    <p class="mb-1">&gt; ENCRYPTING_SESSION...</p>
+                    <p class="mb-1">&gt; WELCOME_BACK_AIREN</p>
+                    <div class="w-2 h-3 bg-green-500/70 animate-pulse inline-block"></div>
+                </div>
+                <!-- Quick Links -->
+                <div class="space-y-2">
+                    <h3 class="font-mono text-xs text-gray-500 uppercase tracking-widest pb-2">Access_Nodes</h3>
+                    <ul class="font-mono text-xs space-y-1">
+                        <li><a class="text-gray-400 hover:text-neonPink transition-colors" href="#">&gt;&gt; GITHUB_ARCHIVE</a></li>
+                        <li><a class="text-gray-400 hover:text-neonPink transition-colors" href="#">&gt;&gt; NEURAL_LINK_STATION</a></li>
+                        <li><a class="text-gray-400 hover:text-neonPink transition-colors" href="#">&gt;&gt; ENCRYPTED_COMM</a></li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+        <!-- END: Right Sidebar -->
     </div>
 
     <!-- BEGIN: Footer -->
@@ -69,14 +140,14 @@
                     <p class="text-xs font-mono text-zinc-500 uppercase tracking-widest">Constructed in Neo-Tokyo_Sector_4 // 2077</p>
                 </div>
                 <div class="flex space-x-8 text-xs font-mono text-zinc-400 uppercase tracking-widest">
-                    <a class="hover:text-neonPink transition-colors" href="#">Instagram</a>
-                    <a class="hover:text-neonPink transition-colors" href="#">Soundcloud</a>
-                    <a class="hover:text-neonPink transition-colors" href="#">Terminal</a>
-                    <a class="hover:text-neonPink transition-colors" href="#">Privacy_Protocol</a>
+                    <a class="hover:text-neonPink transition-colors" target="_blank" href="https://www.instagram.com/airen.a.a/">Instagram</a>
+                    <a class="hover:text-neonPink transition-colors" target="_blank" href="https://open.spotify.com/artist/3ph3Cu6xWnq7DzcGACSTBZ?si=hBSpLyhnRBWlMpqzcMWzJA">Spotify</a>
+@*                     <a class="hover:text-neonPink transition-colors" href="#">Terminal</a>
+                    <a class="hover:text-neonPink transition-colors" href="#">Privacy_Protocol</a> *@
                 </div>
             </div>
             <div class="mt-12 pt-8 border-t border-white/5 text-[10px] text-zinc-700 font-mono text-center uppercase tracking-widest">
-                © 2024 AIREN // ALL_RIGHTS_RESERVED // SYSTEM_STATUS: NOMINAL
+                ©@DateTime.Now.Year AIREN_ // ALL_RIGHTS_RESERVED // SYSTEM_STATUS: NOMINAL
             </div>
         </div>
     </footer>
